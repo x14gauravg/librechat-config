@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
+    image: librechat-custom
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+      - type: bind
+        source: ./librechat.yaml
+        target: /app/librechat.yaml
+      - ./images:/app/client/public/images
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+
+  # Replace RAG API with no-op (api depends on it)
+  rag_api:
+    image: busybox
+    command: "true"
+    restart: "no"
+    depends_on: []
+    env_file: []
+    environment: []
+
+  # Replace Vector DB with no-op
+  vectordb:
+    image: busybox
+    command: "true"
+    restart: "no"
+    environment: []
+    volumes: []

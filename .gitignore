@@ -1,0 +1,4 @@
+.env
+data-node/
+*.log
+.DS_Store

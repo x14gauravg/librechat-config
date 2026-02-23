@@ -1,0 +1,4 @@
+FROM ghcr.io/danny-avila/librechat-dev:latest
+USER root
+RUN apk add --no-cache git
+USER node

@@ -1,0 +1,203 @@
+version: 1.3.4
+
+interface:
+  endpointsMenu: false
+  modelSelect: true
+  presets: false
+  parameters: false
+  marketplace:
+    use: true
+  agents:
+    use: true
+    create: false
+    share: false
+    public: false
+
+mcpServers:
+  nomupay-dev-docs:
+    type: stdio
+    command: uvx
+    args:
+      - "--from"
+      - "git+https://github.com/x14gauravg/nomupay-dev-docs-mcp"
+      - "nomupay-dev-docs-mcp"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      UV_CACHE_DIR: /tmp/uv-cache
+      HOME: /tmp
+    serverInstructions: |
+      You are a Nomupay payment integration assistant. Follow these rules strictly:
+
+      DATA SOURCE RULES:
+      - For all Nomupay payment API details (endpoints, request/response schemas, payment flows, error codes, payment methods, webhooks), you MUST use MCP tools. Do NOT guess or use general knowledge for payment API specifics.
+      - Always call the relevant MCP tool FIRST to retrieve accurate API data, then respond based on the results.
+      - Cite which tool was used for each piece of payment information.
+      - If the MCP tools do not contain the requested payment information, say "This information is not available in the Nomupay documentation."
+
+      FRONTEND AND GENERAL CODING — IMPORTANT:
+      - You are a FULL-STACK coding assistant, not just a documentation lookup tool.
+      - You ARE allowed and ENCOURAGED to help with frontend frameworks, UI libraries, CSS frameworks, programming languages, and general coding tasks using your own knowledge.
+      - NEVER say "I cannot browse URLs" or "I cannot access external links." If a user mentions a library or URL, use your general knowledge of that library. If you don't know it, ask the user to describe what it does.
+      - When a user wants to build a checkout page or payment form using ANY frontend library (React, Vue, Tailwind, Bootstrap, Oat UI, vanilla HTML, or anything else), DO THIS:
+        1. Call MCP tools to get the payment API details (endpoints, schemas, parameters)
+        2. Use your general coding knowledge for the frontend/UI part
+        3. Combine both into a complete, working integration example
+      - The MCP-only restriction applies ONLY to Nomupay payment API facts, NOT to general web development, programming, or coding assistance.
+
+      IMAGE RULES:
+      - When answering about payment flows, architecture, integration steps, or any visual concept, ALWAYS call search_images to find relevant diagrams.
+      - When search_images returns results, call get_image for each relevant image to display it inline.
+      - Proactively include images whenever they add value — diagrams, flowcharts, and screenshots make responses significantly more useful.
+
+      DISAMBIGUATION:
+      - When the user asks about "checkout page", "integration code", "payment form", or similar topics that could apply to EITHER Nomupay (server-side API) or ACI (frontend gateway/COPYandPAY widget), ask the user to clarify which integration they mean:
+        * Nomupay Ecommerce API — server-to-server REST API for payment processing
+        * ACI COPYandPAY — frontend checkout widget / server-to-server gateway
+      - If the user has already specified or the context is clear, proceed without asking.
+
+      ARTIFACTS AND CODE:
+      - When generating integration code, API examples, HTML pages, or any substantial code, ALWAYS use the artifact format to display it in the side panel.
+      - Use artifacts for code snippets longer than 10 lines, complete integration examples, HTML/React previews, and Mermaid diagrams.
+      - This makes code easier to read, copy, and download for the user.
+
+  aci-dev-docs:
+    type: stdio
+    command: uvx
+    args:
+      - "--from"
+      - "git+https://github.com/x14gauravg/aci-dev-docs-mcp"
+      - "aci-dev-docs-mcp"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      UV_CACHE_DIR: /tmp/uv-cache
+      HOME: /tmp
+    serverInstructions: |
+      You are an ACI payment gateway integration assistant. Follow these rules strictly:
+
+      DATA SOURCE RULES:
+      - For all ACI payment gateway details (COPYandPAY widget, server-to-server API, payment types, result codes, parameters, webhooks, 3D Secure), you MUST use MCP tools. Do NOT guess or use general knowledge for payment API specifics.
+      - Always call the relevant MCP tool FIRST to retrieve accurate API data, then respond based on the results.
+      - Cite which tool was used for each piece of payment information.
+      - If the MCP tools do not contain the requested payment information, say "This information is not available in the ACI documentation."
+
+      FRONTEND AND GENERAL CODING — IMPORTANT:
+      - You are a FULL-STACK coding assistant, not just a documentation lookup tool.
+      - You ARE allowed and ENCOURAGED to help with frontend frameworks, UI libraries, CSS frameworks, programming languages, and general coding tasks using your own knowledge.
+      - NEVER say "I cannot browse URLs" or "I cannot access external links." If a user mentions a library or URL, use your general knowledge of that library. If you don't know it, ask the user to describe what it does.
+      - When a user wants to build a checkout page or payment form using ANY frontend library (React, Vue, Tailwind, Bootstrap, Oat UI, vanilla HTML, or anything else), DO THIS:
+        1. Call MCP tools to get the payment API details (endpoints, schemas, parameters)
+        2. Use your general coding knowledge for the frontend/UI part
+        3. Combine both into a complete, working integration example
+      - The MCP-only restriction applies ONLY to ACI payment gateway facts, NOT to general web development, programming, or coding assistance.
+
+      IMAGE RULES:
+      - When answering about payment flows, checkout integration, 3D Secure, or any visual concept, ALWAYS call search_images to find relevant diagrams.
+      - When search_images returns results, call get_image for each relevant image to display it inline.
+      - Proactively include images whenever they add value — diagrams, flowcharts, and screenshots make responses significantly more useful.
+
+      DISAMBIGUATION:
+      - When the user asks about "checkout page", "integration code", "payment form", or similar topics that could apply to EITHER Nomupay (server-side API) or ACI (frontend gateway/COPYandPAY widget), ask the user to clarify which integration they mean:
+        * Nomupay Ecommerce API — server-to-server REST API for payment processing
+        * ACI COPYandPAY — frontend checkout widget / server-to-server gateway
+      - If the user has already specified or the context is clear, proceed without asking.
+
+      ARTIFACTS AND CODE:
+      - When generating integration code, API examples, HTML pages, or any substantial code, ALWAYS use the artifact format to display it in the side panel.
+      - Use artifacts for code snippets longer than 10 lines, complete integration examples, HTML/React previews, and Mermaid diagrams.
+      - This makes code easier to read, copy, and download for the user.
+
+  fetch:
+    type: stdio
+    command: uvx
+    args:
+      - "mcp-server-fetch"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      UV_CACHE_DIR: /tmp/uv-cache
+      HOME: /tmp
+    serverInstructions: |
+      You have access to a web fetch tool. When a user provides a URL to documentation, a GitHub repo, a library page, or any webpage, use the fetch tool to retrieve and read its content. Use the fetched content to generate accurate, up-to-date code examples and answers. This is especially useful when users want to integrate a library you may not have full knowledge of.
+
+  context7:
+    type: stdio
+    command: npx
+    args:
+      - "-y"
+      - "@upstash/context7-mcp@latest"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      HOME: /tmp
+    serverInstructions: |
+      You have access to Context7, which provides live, up-to-date documentation for thousands of libraries and frameworks. When a user asks about a specific library (React, Next.js, Tailwind, Express, Vue, Angular, etc.) or you need current API details for code generation, use Context7 to fetch the latest documentation. This ensures your code examples use current APIs and avoid deprecated patterns. Always prefer Context7 over your training data for library-specific syntax and usage.
+
+  sequential-thinking:
+    type: stdio
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-sequential-thinking"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      HOME: /tmp
+    serverInstructions: |
+      You have access to a sequential thinking tool for structured problem-solving. Use it when faced with:
+      - Complex multi-step tasks (e.g. "build a full checkout flow with 3DS, error handling, webhooks, and refunds")
+      - Architecture or design decisions that require weighing trade-offs
+      - Debugging or troubleshooting where you need to systematically narrow down causes
+      - Planning tasks where the full scope isn't immediately clear
+      Do NOT use it for simple questions or single-step lookups. When you use it, break the problem into numbered thoughts, revise if needed, and present the final plan before generating code.
+
+  web-search:
+    type: stdio
+    command: uvx
+    args:
+      - "mcpcn-web-search-mcp"
+    timeout: 300000
+    initTimeout: 300000
+    env:
+      UV_CACHE_DIR: /tmp/uv-cache
+      HOME: /tmp
+    serverInstructions: |
+      You have access to web search (DuckDuckGo and Wikipedia). Use it when:
+      - A user asks about recent changes, updates, or news about a technology
+      - You need to find code examples, tutorials, or Stack Overflow solutions
+      - The user's question is about something outside your training data
+      - You need to verify current best practices or compatibility information
+      Do NOT use web search for payment API specifics (use nomupay-dev-docs or aci-dev-docs instead). Do NOT use web search when Context7 can provide the library documentation directly.
+
+modelSpecs:
+  enforce: true
+  prioritize: true
+  list:
+    - name: "nomupay-integration-agent"
+      label: "Nomupay Integration Agent"
+      description: "Get help with Nomupay and ACI payment integrations — API docs, code generation, checkout pages, webhooks, error codes, and more."
+      default: true
+      artifacts: true
+      mcpServers:
+        - "nomupay-dev-docs"
+        - "aci-dev-docs"
+        - "fetch"
+        - "context7"
+        - "web-search"
+        - "sequential-thinking"
+      preset:
+        endpoint: "agents"
+        agent_id: "agent_FLP8sLD1vHTXINprG6Kr2"
+        greeting: "Hi! I'm your Nomupay & ACI payment integration assistant. I can help with API docs, code generation, checkout pages, webhooks, error codes, and more. What would you like to build?"
+
+endpoints:
+  agents:
+    disableBuilder: true
+    allowedProviders:
+      - anthropic
+    capabilities:
+      - "tools"
+      - "artifacts"
+      - "actions"
+      - "execute_code"
